@@ -1,0 +1,40 @@
+{
+    "namespace": "FilePicker",
+    "bridge_functions": [
+        {
+            "name": "FilePicker.Open",
+            "android": "com.noehassiel.plugins.filepicker.FilePickerFunctions.Open",
+            "ios": "FilePickerFunctions.Open",
+            "description": "Present the system document picker. Params: multiple (bool, default true), types (array of UTIs/MIME types, default any). Async \u2014 dispatches FilesPicked or FilePickerCancelled."
+        }
+    ],
+    "android": {
+        "min_version": 26,
+        "permissions": [],
+        "dependencies": {
+            "implementation": []
+        },
+        "activities": [
+            {
+                "name": "com.noehassiel.plugins.filepicker.FilePickerActivity",
+                "exported": false,
+                "theme": "@android:style/Theme.Translucent.NoTitleBar"
+            }
+        ],
+        "services": [],
+        "receivers": [],
+        "providers": []
+    },
+    "ios": {
+        "min_version": "16.0",
+        "info_plist": {},
+        "dependencies": {
+            "swift_packages": [],
+            "pods": []
+        }
+    },
+    "events": [
+        "Noehassiel\\FilePicker\\Events\\FilesPicked",
+        "Noehassiel\\FilePicker\\Events\\FilePickerCancelled"
+    ]
+}
