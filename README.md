@@ -86,6 +86,45 @@ on(Events.FilePickerCancelled, () => {
   (declared in `nativephp.json`) because bridge functions cannot receive
   `onActivityResult`.
 
+## Camera and photo library (iOS)
+
+`capturePhoto()` and `pickMedia()` open the camera and the photo library, presented on the
+**topmost** view controller — so they work from inside a `<native:bottom-sheet>`, including a
+sheet over another sheet.
+
+```php
+use Noehassiel\FilePicker\Facades\FilePicker;
+
+FilePicker::capturePhoto();
+FilePicker::pickMedia(multiple: true, maxItems: 10, mediaType: 'images');
+```
+
+Both land on the **same `FilesPicked` event** as `open()` — a photograph is a file, so a consumer
+needs one listener no matter where the file came from:
+
+```php
+#[On(FilesPicked::class)]
+public function handleFilesPicked(array $files): void
+{
+    // [['path' => ..., 'name' => ..., 'mimeType' => ..., 'size' => ...], ...]
+}
+```
+
+### Why these exist
+
+`nativephp/mobile-camera` presents on the window's bare `rootViewController` without walking the
+presentation chain, and UIKit silently ignores `present()` on a controller that is already
+presenting. Its camera and gallery therefore do nothing when launched from a bottom sheet —
+reported as [NativePHP/mobile-camera#11](https://github.com/NativePHP/mobile-camera/issues/11).
+
+**These two are iOS only.** Android's camera goes through Activity result launchers and never had
+the problem, so keep using `nativephp/mobile-camera` there. Once upstream ships the fix, you can
+drop back to it on both platforms.
+
+`NSCameraUsageDescription` is declared by this plugin. The photo library needs no usage string:
+`PHPickerViewController` runs out of process and returns only what the user chose, so no
+photo-library authorization is involved.
+
 ## License
 
 MIT © noehassiel. See [LICENSE](LICENSE).

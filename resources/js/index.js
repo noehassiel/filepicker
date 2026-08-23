@@ -49,6 +49,30 @@ export const Events = {
     FilePickerCancelled: 'Noehassiel\\FilePicker\\Events\\FilePickerCancelled',
 };
 
-export const FilePicker = { open };
+/**
+ * Open the camera for a single photo. iOS only — on Android use
+ * nativephp/mobile-camera, which is unaffected by the presentation bug
+ * these work around (NativePHP/mobile-camera#11).
+ *
+ * The photo arrives on the same FilesPicked event as a picked document.
+ */
+async function capturePhoto() {
+    return bridgeCall('FilePicker.CapturePhoto');
+}
+
+/**
+ * Open the photo library. iOS only, same reason as capturePhoto().
+ *
+ * @param {{multiple?: boolean, maxItems?: number, mediaType?: 'images'|'videos'|'all'}} options
+ */
+async function pickMedia(options = {}) {
+    return bridgeCall('FilePicker.PickMedia', {
+        multiple: options.multiple ?? true,
+        maxItems: options.maxItems ?? 10,
+        mediaType: options.mediaType ?? 'images',
+    });
+}
+
+export const FilePicker = { open, capturePhoto, pickMedia };
 
 export default FilePicker;

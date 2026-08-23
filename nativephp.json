@@ -6,6 +6,16 @@
             "android": "com.noehassiel.plugins.filepicker.FilePickerFunctions.Open",
             "ios": "FilePickerFunctions.Open",
             "description": "Present the system document picker. Params: multiple (bool, default true), types (array of UTIs/MIME types, default any). Async \u2014 dispatches FilesPicked or FilePickerCancelled."
+        },
+        {
+            "name": "FilePicker.CapturePhoto",
+            "ios": "FilePickerFunctions.CapturePhoto",
+            "description": "iOS only. Open the camera for a single photo, presented on the topmost view controller so it works from inside a bottom sheet. Async - dispatches FilesPicked (one file) or FilePickerCancelled. Android is unaffected by the presentation bug this works around; use nativephp/mobile-camera there."
+        },
+        {
+            "name": "FilePicker.PickMedia",
+            "ios": "FilePickerFunctions.PickMedia",
+            "description": "iOS only. Open the photo library, presented on the topmost view controller. Params: multiple (bool, default true), maxItems (int, default 10, 0 = unlimited), mediaType ('images'|'videos'|'all', default 'images'). Async - dispatches FilesPicked. Android is unaffected; use nativephp/mobile-camera there."
         }
     ],
     "android": {
@@ -27,7 +37,9 @@
     },
     "ios": {
         "min_version": "16.0",
-        "info_plist": {},
+        "info_plist": {
+            "NSCameraUsageDescription": "Camera access is needed to photograph assets, equipment and inspection findings."
+        },
         "dependencies": {
             "swift_packages": [],
             "pods": []
