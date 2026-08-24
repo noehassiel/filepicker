@@ -1,6 +1,20 @@
 {
     "name": "noehassiel/filepicker",
-    "description": "Native document picker for NativePHP Mobile — select one or many files of any type (iOS UIDocumentPicker / Android Storage Access Framework) and receive app-local copies.",
+    "description": "Native document picker for NativePHP Mobile \u2014 select one or many files of any type (iOS UIDocumentPicker / Android Storage Access Framework) and receive app-local copies.",
+    "keywords": [
+        "nativephp",
+        "mobile",
+        "ios",
+        "android",
+        "file-picker",
+        "documents",
+        "laravel"
+    ],
+    "homepage": "https://github.com/noehassiel/filepicker",
+    "support": {
+        "issues": "https://github.com/noehassiel/filepicker/issues",
+        "source": "https://github.com/noehassiel/filepicker"
+    },
     "type": "nativephp-plugin",
     "license": "MIT",
     "authors": [
