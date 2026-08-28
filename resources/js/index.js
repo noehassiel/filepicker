@@ -56,7 +56,7 @@ export const Events = {
  *
  * The photo arrives on the same FilesPicked event as a picked document.
  */
-async function capturePhoto() {
+export async function capturePhoto() {
     return bridgeCall('FilePicker.CapturePhoto');
 }
 
@@ -65,7 +65,7 @@ async function capturePhoto() {
  *
  * @param {{multiple?: boolean, maxItems?: number, mediaType?: 'images'|'videos'|'all'}} options
  */
-async function pickMedia(options = {}) {
+export async function pickMedia(options = {}) {
     return bridgeCall('FilePicker.PickMedia', {
         multiple: options.multiple ?? true,
         maxItems: options.maxItems ?? 10,
