@@ -77,9 +77,43 @@ it on both platforms once that's fixed upstream.
 `PHPickerViewController` runs out of process and returns only what the user chose, so no
 photo-library authorization is involved.
 
+### Pasting images and files (iOS only)
+
+`acceptPaste()` lets a chat composer take images and files from the clipboard. While it is on,
+a text field's Paste (and ⌘V) sends the clipboard's images and files as **`FilesPasted`** and
+leaves the field's text alone; a text-only clipboard pastes as usual. The edit menu shows Paste
+for an image-only clipboard, which a text field otherwise hides. Because the user starts the
+paste, iOS shows no "Allow Paste" prompt. HEIC photos arrive as JPEG.
+
+@verbatim
+<code-snippet name="Accepting pasted files" lang="php">
+use Noehassiel\FilePicker\Events\FilesPasted;
+use Noehassiel\FilePicker\Facades\FilePicker;
+use Native\Mobile\Attributes\On;
+
+public function mount(): void
+{
+    FilePicker::acceptPaste();
+}
+
+public function unmount(): void
+{
+    FilePicker::acceptPaste(false);   // other screens' fields keep plain paste
+    parent::unmount();
+}
+
+#[On(FilesPasted::class)]
+public function filesPasted(array $files): void {}
+</code-snippet>
+@endverbatim
+
+It is a separate event from `FilesPicked` so a paste only reaches the screen that asked for it,
+not every screen that uploads picked files.
+
 ### Events
 
 - `FilesPicked` — `files: [{path, name, mimeType, size}]`, app-local copies
+- `FilesPasted` — the same shape, from a paste while `acceptPaste()` is on (iOS)
 - `FilePickerCancelled` — user dismissed the picker, no payload
 
 ### JavaScript (Inertia Vue/React)

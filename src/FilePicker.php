@@ -75,6 +75,26 @@ class FilePicker
     }
 
     /**
+     * Let the user paste images and files into text fields. iOS only.
+     *
+     * While on, the text field's Paste (or ⌘V) sends the clipboard's images
+     * and files as a FilesPasted event instead of pasting text; a clipboard
+     * holding only text pastes as usual. Turn it on when a screen with a
+     * composer mounts and off when it unmounts, so other screens' fields keep
+     * plain paste.
+     */
+    public function acceptPaste(bool $enabled = true): bool
+    {
+        if (! function_exists('nativephp_call')) {
+            return false;
+        }
+
+        $result = nativephp_call('FilePicker.AcceptPaste', json_encode(['enabled' => $enabled]));
+
+        return (bool) (json_decode((string) $result, true)['data']['enabled'] ?? false);
+    }
+
+    /**
      * @param  array<string, mixed>  $payload
      */
     private function call(string $method, array $payload): bool

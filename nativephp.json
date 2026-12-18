@@ -5,7 +5,7 @@
             "name": "FilePicker.Open",
             "android": "com.noehassiel.plugins.filepicker.FilePickerFunctions.Open",
             "ios": "FilePickerFunctions.Open",
-            "description": "Present the system document picker. Params: multiple (bool, default true), types (array of UTIs/MIME types, default any). Async \u2014 dispatches FilesPicked or FilePickerCancelled."
+            "description": "Present the system document picker. Params: multiple (bool, default true), types (array of UTIs/MIME types, default any). Async — dispatches FilesPicked or FilePickerCancelled."
         },
         {
             "name": "FilePicker.CapturePhoto",
@@ -16,6 +16,11 @@
             "name": "FilePicker.PickMedia",
             "ios": "FilePickerFunctions.PickMedia",
             "description": "iOS only. Open the photo library, presented on the topmost view controller. Params: multiple (bool, default true), maxItems (int, default 10, 0 = unlimited), mediaType ('images'|'videos'|'all', default 'images'). Async - dispatches FilesPicked. Android is unaffected; use nativephp/mobile-camera there."
+        },
+        {
+            "name": "FilePicker.AcceptPaste",
+            "ios": "PasteFunctions.AcceptPaste",
+            "description": "iOS only. Turn pasting images and files into text fields on or off. Params: enabled (bool, default true). While on, the edit menu's Paste (or Cmd+V) sends the clipboard's images and files as FilesPasted instead of pasting text; a text-only clipboard pastes as usual."
         }
     ],
     "android": {
@@ -47,6 +52,7 @@
     },
     "events": [
         "Noehassiel\\FilePicker\\Events\\FilesPicked",
-        "Noehassiel\\FilePicker\\Events\\FilePickerCancelled"
+        "Noehassiel\\FilePicker\\Events\\FilePickerCancelled",
+        "Noehassiel\\FilePicker\\Events\\FilesPasted"
     ]
 }
